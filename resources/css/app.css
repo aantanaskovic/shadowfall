@@ -1,9 +1,284 @@
-@import 'tailwindcss';
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=IM+Fell+English:ital@0;1&display=swap");
+
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+    --color-shadow-950: #0c0b0e;
+    --color-shadow-900: #141217;
+    --color-shadow-800: #211c24;
+    --color-shadow-700: #342b38;
+
+    --color-gold-200: #f2e4bd;
+    --color-gold-300: #e8cf8b;
+    --color-gold-400: #d8b86c;
+    --color-gold-500: #b99449;
+}
+
+@layer base {
+    body {
+        @apply min-h-screen bg-shadow-950 font-sans text-stone-200 antialiased;
+    }
+
+    input {
+        color-scheme: dark;
+    }
+
+    a {
+        @apply transition-colors duration-200;
+    }
+
+    button:not(:disabled):not([aria-disabled="true"]),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href] {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    button[aria-disabled="true"],
+    [role="button"][aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+}
+
+@layer components {
+    .auth-page {
+        @apply flex min-h-screen items-center justify-center px-4 py-12;
+        background:
+            radial-gradient(
+                ellipse at 50% 0%,
+                rgb(185 148 73 / 10%),
+                transparent 55%
+            ),
+            #0c0b0e;
+    }
+
+    .auth-card {
+        @apply w-full max-w-md rounded-2xl border border-shadow-700 bg-shadow-900 p-8 shadow-2xl;
+    }
+
+    .auth-brand {
+        @apply mb-8 text-center;
+    }
+
+    .auth-brand h1 {
+        @apply text-3xl font-bold tracking-[0.2em] text-gold-300;
+    }
+
+    .auth-brand p {
+        @apply mt-2 text-sm tracking-wide text-stone-400;
+    }
+
+    .auth-heading {
+        @apply mb-6 text-xl font-semibold text-stone-100;
+    }
+
+    .auth-field {
+        @apply mb-5;
+    }
+
+    .auth-label {
+        @apply mb-2 block text-sm font-medium text-stone-300;
+    }
+
+    .auth-input {
+        @apply w-full rounded-lg border border-shadow-700 bg-shadow-950 px-4 py-3 text-sm text-stone-100 outline-none transition;
+        @apply placeholder:text-stone-600 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20;
+    }
+
+    .auth-error {
+        @apply mt-2 text-sm text-red-400;
+    }
+
+    .auth-button {
+        @apply mt-2 w-full rounded-lg bg-gold-400 px-4 py-3 font-semibold text-shadow-950;
+        @apply transition hover:bg-gold-300 focus:outline-none focus:ring-2 focus:ring-gold-300 focus:ring-offset-2 focus:ring-offset-shadow-900;
+    }
+
+    .auth-footer {
+        @apply mt-6 text-center text-sm text-stone-400;
+    }
+
+    .auth-link {
+        @apply font-medium text-gold-300 hover:text-gold-200;
+    }
+
+    .fantasy-heading {
+        font-family: "Cinzel", serif;
+    }
+
+    .fantasy-body {
+        font-family: "IM Fell English", serif;
+    }
+
+    /* Decorative chain frame */
+    .chain-frame {
+        position: relative;
+        isolation: isolate;
+        border: 1px solid rgba(185, 154, 97, 0.5);
+        box-shadow:
+            0 0 0 2px rgba(36, 27, 17, 0.9),
+            0 0 0 4px rgba(185, 154, 97, 0.22),
+            0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .chain-frame::before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border: 1px solid rgba(208, 180, 119, 0.45);
+        border-radius: 5px;
+        pointer-events: none;
+    }
+
+    .chain-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .chain-edge {
+        position: absolute;
+        z-index: 3;
+        display: block;
+        pointer-events: none;
+    }
+
+    .chain-edge-top,
+    .chain-edge-bottom {
+        left: 13px;
+        right: 13px;
+        height: 12px;
+        background-image: radial-gradient(
+            ellipse at center,
+            transparent 43%,
+            #d0b477 47%,
+            #d0b477 58%,
+            transparent 62%
+        );
+        background-size: 19px 10px;
+        background-repeat: repeat-x;
+        filter: drop-shadow(0 0 2px rgba(208, 180, 119, 0.35));
+    }
+
+    .chain-edge-top {
+        top: -6px;
+    }
+
+    .chain-edge-bottom {
+        bottom: -6px;
+    }
+
+    .chain-edge-left,
+    .chain-edge-right {
+        top: 13px;
+        bottom: 13px;
+        width: 12px;
+        background-image: radial-gradient(
+            ellipse at center,
+            transparent 43%,
+            #d0b477 47%,
+            #d0b477 58%,
+            transparent 62%
+        );
+        background-size: 10px 19px;
+        background-repeat: repeat-y;
+        filter: drop-shadow(0 0 2px rgba(208, 180, 119, 0.35));
+    }
+
+    .chain-edge-left {
+        left: -6px;
+    }
+
+    .chain-edge-right {
+        right: -6px;
+    }
+
+    .chain-thorn {
+        position: absolute;
+        z-index: 4;
+        color: #e0c38a;
+        font-size: 15px;
+        line-height: 1;
+        pointer-events: none;
+        text-shadow: 0 0 5px rgba(208, 180, 119, 0.45);
+    }
+
+    .chain-thorn-tl {
+        top: -8px;
+        left: -5px;
+    }
+
+    .chain-thorn-tr {
+        top: -8px;
+        right: -5px;
+    }
+
+    .chain-thorn-bl {
+        bottom: -8px;
+        left: -5px;
+    }
+
+    .chain-thorn-br {
+        bottom: -8px;
+        right: -5px;
+    }
+
+    /* Custom scrollbar */
+    .expedition-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: #d0b477 #49391f;
+    }
+
+    .expedition-scroll::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .expedition-scroll::-webkit-scrollbar-track {
+        background: #49391f;
+        border-radius: 10px;
+    }
+
+    .expedition-scroll::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #e0c38a, #8d7145);
+        border: 1px solid #49391f;
+        border-radius: 10px;
+    }
+
+    .expedition-scroll::-webkit-scrollbar-thumb:hover {
+        background: #e0c38a;
+    }
+
+    /* Shadowfall Quest Scrollbar */
+    .quest-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: #92703d #17120d;
+    }
+
+    .quest-scrollbar::-webkit-scrollbar {
+        width: 7px;
+    }
+
+    .quest-scrollbar::-webkit-scrollbar-track {
+        background: #17120d;
+        border-radius: 9999px;
+    }
+
+    .quest-scrollbar::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #b08a4b, #72532c);
+        border: 1px solid #3d2b18;
+        border-radius: 9999px;
+    }
+
+    .quest-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(to bottom, #d0aa65, #92703d);
+    }
 }

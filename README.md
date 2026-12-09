@@ -1,58 +1,121 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Shadowfall
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**A dark fantasy RPG built with Laravel and Livewire.**
 
-## About Laravel
+Shadowfall is a browser-based dark fantasy RPG where players explore a dangerous world, fight enemies, collect equipment, complete quests, and progress through increasingly challenging regions.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The project focuses on clean architecture, action-based game logic, automated testing, and an interactive RPG experience.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **World Exploration** – Explore five interconnected regions, each with unique enemies, locations, and challenges.
+- **Turn-Based Combat** – Fight enemies using character stats, equipment bonuses, abilities, and active effects.
+- **Enemy System** – Encounter different enemy types with individual stats, behaviors, and abilities.
+- **Character Progression** – Gain experience, level up, and improve your hero.
+- **Equipment System** – Obtain weapons and armor with different stat bonuses and special effects.
+- **Quests** – Discover and complete quests throughout the world.
+- **In-Game Shop** – Purchase equipment and healing items using earned gold.
+- **Difficulty Settings** – Choose between Easy, Normal, and Hard difficulty levels.
+- **Persistent Game State** – Game progress, character stats, equipment, and quest progress are stored in the database.
 
-## Learning Laravel
+## World
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The world of Shadowfall consists of five regions:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- The Forsaken Coast
+- The Drowned Marches
+- The Hollowwood
+- The Cursed Highlands
+- The Ashen Dominion
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Each region offers different encounters and challenges, with powerful regional bosses guarding progression.
 
-## Agentic Development
+## Tech Stack
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+**Backend**
+
+- PHP 8.4
+- Laravel 13
+- Livewire 4
+- MySQL
+
+**Frontend**
+
+- Tailwind CSS 4
+- Alpine.js
+- Vite 8
+
+**Testing**
+
+- Pest 5
+- PHPUnit 13
+
+## Requirements
+
+- PHP 8.3 or higher
+- Composer
+- Node.js and npm
+- MySQL
+
+## Installation
+
+Clone the repository:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/aantanaskovic/shadowfall.git
+cd shadowfall
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Create your environment file:
 
-## Contributing
+```bash
+cp .env.example .env
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Configure your database connection in the `.env` file before continuing.
 
-## Code of Conduct
+Create the MySQL database:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```sql
+CREATE DATABASE shadowfall;
+```
 
-## Security Vulnerabilities
+Install dependencies, generate the application key, run migrations, and build frontend assets:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+composer run setup
+```
+
+Seed the database:
+
+```bash
+php artisan db:seed
+```
+
+This seeds the enemy templates and creates a demo account when running in the local environment:
+
+| Field    | Value                 |
+| -------- | --------------------- |
+| Name     | Shadowfall Adventurer |
+| Email    | demo@shadowfall.local |
+| Password | shadowfall-demo       |
+
+Start the development server:
+
+```bash
+composer run dev
+```
+
+Register a new account or use the local demo account. After logging in, create a game and then create your hero to begin your adventure.
+
+## Testing
+
+Run the automated test suite:
+
+```bash
+composer run test
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is currently provided without a declared repository license.
