@@ -14,7 +14,7 @@ The project focuses on clean architecture, action-based game logic, automated te
 
 ### World Map
 
-<!-- ![World Map](docs/screenshots/world-map.png) -->
+![World Map](docs/screenshots/world-map.png)
 
 ### Combat
 
