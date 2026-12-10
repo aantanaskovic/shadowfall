@@ -132,4 +132,4 @@ composer run test
 
 ## License
 
-This project is currently provided without a declared repository license.
+This project is licensed under the [MIT License](LICENSE).
