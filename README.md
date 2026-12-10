@@ -6,6 +6,20 @@ Shadowfall is a browser-based dark fantasy RPG where players explore a dangerous
 
 The project focuses on clean architecture, action-based game logic, automated testing, and an interactive RPG experience.
 
+## Screenshots
+
+### Tavern
+
+![Tavern](docs/screenshots/tavern.png)
+
+### World Map
+
+<!-- ![World Map](docs/screenshots/world-map.png) -->
+
+### Combat
+
+![Combat](docs/screenshots/combat.png)
+
 ## Features
 
 - **World Exploration** – Explore five interconnected regions, each with unique enemies, locations, and challenges.
